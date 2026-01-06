@@ -1,0 +1,643 @@
+:root {
+    /* Warm cream palette based on #f0efea */
+    --bg-color: #f0efea;
+    --bg-color-darker: #e4e3de;
+    --text-color: #4a4845;
+    --knob-color: #faf9f6;
+    --knob-color-secondary: #f3f2ed;
+    --knob-border: rgba(80, 70, 60, 0.10);
+    --knob-shine: rgba(255, 254, 252, 0.7);
+    --knob-shadow: rgba(60, 50, 40, 0.15);
+    --accent-color: #dddcd7;
+    --accent-color-orange: #ff9500;
+    --accent-color-blue: #110237;
+    --button-color: #110237;
+    --button-color-secondary: #080031ee;
+    --button-hover: #221247;
+    --button-active: #110237;
+    --select-bg: #f7f6f2;
+    --select-border: rgba(80, 70, 60, 0.10);
+    --border-color: #d4d3ce;
+    --text-inverse: #fffefa;
+    --card-bg: rgba(255, 255, 255, 0.6);
+    --card-border: rgba(80, 70, 60, 0.12);
+
+    /* OP-1 Field knob colors */
+    --lfo-color-1: #4a7c9b;  /* Blue */
+    --lfo-color-2: #c4a35a;  /* Ochre/Yellow */
+    --lfo-color-3: #888888;  /* Gray */
+    --lfo-color-4: #e07020;  /* Orange */
+
+    --space-xxs: 0.125rem;
+    --space-xs: 0.25rem;
+    --space-sm: 0.5rem;
+    --space-md: 0.75rem;
+    --space-lg: 1rem;
+    --space-xl: 1.5rem;
+
+    --knob-box-shadow:
+        0 0 0 2px var(--knob-color-secondary),
+        0 0 0 4px rgba(180, 175, 165, 0.4),
+        0 4px 8px rgba(60, 50, 40, 0.12),
+        0 8px 16px rgba(60, 50, 40, 0.08),
+        0 2px 4px rgba(60, 50, 40, 0.15);
+
+    --knob-gradient: radial-gradient(ellipse 80% 50% at 50% 15%,
+            rgba(255, 254, 252, 0.9) 0%,
+            rgba(255, 254, 252, 0.3) 25%,
+            transparent 60%),
+        radial-gradient(ellipse 100% 100% at 50% 100%,
+            rgba(60, 50, 40, 0.08) 0%,
+            transparent 50%),
+        var(--knob-color);
+    
+    --top-bar-bg: rgba(240, 239, 234, 0.95);
+    --play-button-shadow: inset 0 -0.0625rem 0.25rem rgba(0, 0, 0, 0.02),
+        0 0.125rem 0.25rem rgba(0, 0, 0, 0.15),
+        -0.125rem -0.125rem 0.1875rem rgba(255, 255, 255, 0.15);
+}
+
+:root.dark-theme,
+html.dark-theme,
+body.dark-theme {
+    --bg-color: #1a1a1a;
+    --bg-color-darker: #111;
+    --text-color: #b0b0b0;
+    --knob-color: #2a2a2a;
+    --knob-color-secondary: #333;
+    --knob-border: rgba(255, 255, 255, 0.1);
+    --knob-shine: rgba(255, 255, 255, 0.1);
+    --knob-shadow: rgba(0, 0, 0, 0.4);
+    --accent-color: #aaa;
+    --accent-color-orange: #aaa;
+    --accent-color-blue: #aaa;
+    --button-color: #888;
+    --button-color-secondary: #666;
+    --button-hover: #999;
+    --button-active: #777;
+    --select-bg: #2a2a2a;
+    --select-border: rgba(255, 255, 255, 0.1);
+    --border-color: #444;
+    --text-inverse: #1a1a1a;
+    --card-bg: rgba(40, 40, 40, 0.6);
+    --card-border: rgba(255, 255, 255, 0.08);
+
+    /* OP-1 Field knob colors - same as light, good contrast on dark */
+    --lfo-color-1: #4a7c9b;  /* Blue */
+    --lfo-color-2: #c4a35a;  /* Ochre/Yellow */
+    --lfo-color-3: #888888;  /* Gray */
+    --lfo-color-4: #e07020;  /* Orange */
+
+    --knob-box-shadow:
+        0 0 0 2px var(--knob-color-secondary),
+        0 0 0 4px rgba(0, 0, 0, 0.3),
+        0 4px 8px rgba(0, 0, 0, 0.25),
+        0 8px 16px rgba(0, 0, 0, 0.2),
+        0 2px 4px rgba(0, 0, 0, 0.3);
+
+    --knob-gradient: radial-gradient(ellipse 80% 50% at 50% 15%,
+            rgba(255, 255, 255, 0.06) 0%,
+            rgba(255, 255, 255, 0.02) 30%,
+            transparent 50%),
+        radial-gradient(ellipse 100% 100% at 50% 100%,
+            rgba(0, 0, 0, 0.12) 0%,
+            transparent 50%),
+        var(--knob-color);
+
+    --top-bar-bg: rgba(26, 26, 26, 0.95);
+    --play-button-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.5);
+}
+
+*,
+*:before,
+*:after {
+    box-sizing: border-box;
+}
+
+.no-transitions,
+.no-transitions *,
+.no-transitions *:before,
+.no-transitions *:after {
+    transition: none !important;
+}
+
+[x-cloak] {
+    display: none !important;
+}
+
+button:focus {
+    outline: none;
+}
+
+html,
+body {
+    font-size: min(1rem, 4vw);
+    overscroll-behavior: none;
+    margin: 0;
+    padding: 0;
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    min-height: 100vh;
+}
+
+body {
+    padding: 4rem 0 0 0;
+}
+
+/* Top Bar */
+.top-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    border-bottom: 1px solid var(--knob-border);
+    background: var(--top-bar-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    z-index: 100;
+}
+
+.top-bar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--space-sm) var(--space-lg);
+}
+
+.app-title {
+    font-size: 1rem;
+    font-weight: 200;
+    margin: 0;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--text-color);
+    opacity: 0.8;
+}
+
+.header-controls {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+}
+
+.header-button {
+    background: transparent;
+    border: none;
+    padding: var(--space-xs);
+    cursor: pointer;
+    color: var(--text-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.2s;
+}
+
+.header-button:hover {
+    opacity: 0.7;
+}
+
+.header-button svg {
+    width: 20px;
+    height: 20px;
+}
+
+/* Connection Footer */
+.connection-footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--top-bar-bg);
+    border-top: 1px solid var(--knob-border);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    z-index: 99;
+    padding: var(--space-sm) var(--space-lg);
+}
+
+.connection-footer-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-md);
+    max-width: 20rem;
+    margin: 0 auto;
+}
+
+.status {
+    font-size: 0.9rem;
+    background: white;
+    padding: 0.5rem 1rem;
+    border-radius: 0.25rem;
+    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.1);
+}
+
+.connection-buttons {
+    display: flex;
+    gap: var(--space-lg);
+    justify-content: center;
+}
+
+.connect-btn {
+    background-color: var(--button-color);
+    color: white;
+    border: none;
+    padding: var(--space-md) var(--space-lg);
+    font-size: 0.9rem;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.connect-btn:hover {
+    background-color: var(--button-hover);
+}
+
+/* Main LFO Grid Container */
+.lfo-grid-container {
+    max-width: 44rem;
+    margin: 0 auto;
+    padding: var(--space-md);
+    box-sizing: border-box;
+}
+
+/* Transport Bar */
+.transport-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-xl);
+    padding: var(--space-md);
+    margin-bottom: var(--space-lg);
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 0.5rem;
+}
+
+.start-stop-button {
+    color: var(--text-color);
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    width: 3rem;
+    height: 3rem;
+    box-shadow: var(--play-button-shadow);
+    position: relative;
+    --background-color: var(--knob-color);
+    background: linear-gradient(to bottom right, var(--background-color), var(--knob-color-secondary));
+    padding: 0;
+    display: grid;
+    align-items: center;
+    justify-content: center;
+}
+
+.start-stop-button.active {
+    --background-color: var(--knob-color-secondary);
+    box-shadow: inset 0 0.0625rem 0.1875rem rgba(0, 0, 0, 0.3);
+}
+
+.start-stop-button svg {
+    grid-row-start: 1;
+    grid-column-start: 1;
+    width: 1.25rem;
+    height: 1.25rem;
+    fill: var(--text-color);
+    transition: all 0.2s ease;
+}
+
+.start-stop-button.active .play-icon {
+    opacity: 0;
+}
+
+.start-stop-button:not(.active) .stop-icon {
+    opacity: 0;
+}
+
+.bpm-control,
+.midi-channel-control {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+}
+
+.bpm-input,
+.channel-input {
+    width: 4rem;
+    background-color: var(--knob-color);
+    border: 1px solid var(--knob-border);
+    border-radius: 4px;
+    text-align: center;
+    font-size: 1rem;
+    padding: 0.35rem 0.5rem;
+    color: var(--text-color);
+}
+
+.channel-input {
+    width: 3rem;
+}
+
+.bpm-input:focus,
+.channel-input:focus {
+    outline: none;
+    border-color: var(--button-color);
+}
+
+.bpm-label,
+.channel-label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-color);
+    opacity: 0.7;
+}
+
+.sync-toggle {
+    padding: var(--space-xs) var(--space-sm);
+    border: 1px solid var(--knob-border);
+    border-radius: 0.25rem;
+    background: var(--knob-color);
+    color: var(--text-color);
+    font-size: 0.65rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.sync-toggle.active {
+    background: var(--lfo-color-1);
+    border-color: var(--lfo-color-1);
+    color: white;
+}
+
+.bpm-input:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* 4 LFO Cards Grid */
+.lfo-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-md);
+}
+
+@media (max-width: 640px) {
+    .lfo-cards-grid {
+        grid-template-columns: 1fr;
+        max-width: 20rem;
+        margin: 0 auto;
+    }
+}
+
+/* LFO Card */
+.lfo-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 0.75rem;
+    padding: var(--space-sm);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    transition: opacity 0.2s;
+    min-width: 0; /* Allow shrinking */
+    overflow: hidden;
+}
+
+.lfo-card.lfo-disabled {
+    opacity: 0.5;
+}
+
+.lfo-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.lfo-number {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: white;
+    width: 1.5rem;
+    height: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+}
+
+/* LFO card colors - OP-1 Field knob theme */
+.lfo-card:nth-of-type(1) { --lfo-accent: var(--lfo-color-1); }
+.lfo-card:nth-of-type(2) { --lfo-accent: var(--lfo-color-2); }
+.lfo-card:nth-of-type(3) { --lfo-accent: var(--lfo-color-3); }
+.lfo-card:nth-of-type(4) { --lfo-accent: var(--lfo-color-4); }
+
+.lfo-card .lfo-number {
+    background: var(--lfo-accent);
+}
+
+.lfo-card .lfo-toggle.active {
+    background: var(--lfo-accent);
+    border-color: var(--lfo-accent);
+}
+
+.lfo-card .knob::before {
+    background-color: var(--lfo-accent);
+}
+
+.lfo-card .knob-indicator {
+    background: linear-gradient(to bottom, var(--lfo-accent) 85%, transparent 85%);
+}
+
+.lfo-card .rate-button-small.active {
+    background-color: var(--lfo-accent);
+    border-color: var(--lfo-accent);
+}
+
+.lfo-card .rate-button-small:hover {
+    background-color: var(--lfo-accent);
+    border-color: var(--lfo-accent);
+}
+
+.lfo-toggle {
+    padding: var(--space-xs) var(--space-sm);
+    border: 1px solid var(--knob-border);
+    border-radius: 0.25rem;
+    background: var(--knob-color);
+    color: var(--text-color);
+    font-size: 0.7rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+}
+
+.lfo-toggle.active {
+    background: var(--button-color);
+    border-color: var(--button-color);
+    color: var(--text-inverse);
+}
+
+/* Target CC Row */
+.lfo-target-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.target-label {
+    font-size: 0.65rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    color: var(--text-color);
+    opacity: 0.5;
+}
+
+/* Waveform Container */
+.lfo-waveform-container {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+}
+
+.shape-select {
+    background: var(--knob-color) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2350514f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E") no-repeat right 0.4rem center/0.6rem 0.6rem;
+    border: 1px solid var(--knob-border);
+    border-radius: 0.25rem;
+    padding: 0.4rem 1.2rem 0.4rem 0.5rem;
+    font-size: 0.75rem;
+    color: var(--text-color);
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    min-width: 3.5rem;
+}
+
+.shape-select:focus {
+    outline: none;
+}
+
+.lfo-mini-canvas {
+    flex: 1;
+    height: 44px;
+    min-width: 80px;
+    border: 1px solid var(--knob-border);
+    border-radius: 0.25rem;
+    cursor: pointer;
+    /* Crisp rendering */
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+}
+
+/* Controls Grid */
+.lfo-controls-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-xs);
+    justify-items: center;
+}
+
+.lfo-control {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.15rem;
+}
+
+.control-label {
+    font-size: 0.6rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-color);
+    opacity: 0.7;
+}
+
+.control-value {
+    font-size: 0.65rem;
+    font-weight: 500;
+    color: var(--text-color);
+    min-width: 3ch;
+    text-align: center;
+}
+
+/* Knob Styles */
+.knob {
+    background: var(--knob-gradient);
+    border-radius: 50%;
+    position: relative;
+    border: 1px solid var(--knob-border);
+    box-shadow: var(--knob-box-shadow);
+    touch-action: none;
+    cursor: pointer;
+}
+
+.knob-small {
+    width: 2.25rem;
+    height: 2.25rem;
+}
+
+.knob::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 15%;
+    height: 15%;
+    background-color: var(--accent-color);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 3;
+    box-shadow: inset 0.0625rem 0.0625rem 0.125rem rgba(0, 0, 0, 0.2);
+}
+
+.knob-indicator {
+    position: absolute;
+    background: linear-gradient(to bottom, var(--accent-color) 85%, transparent 85%);
+    transform-origin: bottom center;
+    z-index: 2;
+    left: 50%;
+}
+
+.indicator-small {
+    width: 0.15rem;
+    height: 50%;
+}
+
+/* Rate Buttons Row */
+.rate-buttons-row {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: var(--space-xs);
+}
+
+.rate-button-small {
+    border: 1px solid var(--knob-border);
+    border-radius: 0.2rem;
+    padding: 0.2rem;
+    cursor: pointer;
+    background-color: var(--knob-color);
+    color: var(--text-color);
+    transition: all 0.15s ease;
+    font-size: 0.65rem;
+    text-align: center;
+}
+
+.rate-button-small:hover {
+    background-color: var(--button-hover);
+    color: var(--bg-color);
+}
+
+.rate-button-small.active {
+    background-color: var(--button-color);
+    border-color: var(--button-color);
+    color: var(--text-inverse);
+    font-weight: bold;
+}

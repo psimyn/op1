@@ -1,0 +1,21 @@
+{
+  "name": "OP-1 LFO",
+  "short_name": "OP1-LFO",
+  "description": "4-LFO controller for OP-1 Field",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f0efea",
+  "theme_color": "#f0efea",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "name": "op1-lfo",
+  "version": "1.0.0",
+  "description": "4-LFO controller for OP-1 Field",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/psimyn/op1-lfo.git"
+  },
+  "author": "psimyn",
+  "license": "MIT",
+  "devDependencies": {
+    "vite": "^7.3.0"
+  },
+  "dependencies": {
+    "@alpinejs/persist": "^3.15.3",
+    "alpinejs": "^3.15.3"
+  }
+}
